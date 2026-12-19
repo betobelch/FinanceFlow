@@ -1,6 +1,8 @@
 # Guia de Migração — do protótipo React para Next.js + Prisma + PostgreSQL
 
-Este documento explica como transformar o componente único `FinanceFlow.jsx` (estado em memória, dados de demonstração) na aplicação full-stack descrita no briefing original, usando `schema.prisma` e a estrutura de pastas do `README.md` como referência.
+🇧🇷 Português · [🇺🇸 English](MIGRATION_GUIDE.en.md)
+
+Este documento explica como transformar o componente único `src/FinanceFlow.jsx` (estado em memória, dados de demonstração) na aplicação full-stack descrita no briefing original, usando `prisma/schema.prisma` e a arquitetura descrita no `README.md` como referência.
 
 A ideia central da migração é sempre a mesma: **extrair** cada pedaço de UI do arquivo único para seu próprio componente, **trocar** o estado local por dados vindos de uma API, e **mover** toda a lógica de negócio (cálculos, validações, regras) para fora dos componentes.
 
@@ -31,7 +33,7 @@ npm install zustand zod react-hook-form recharts lucide-react
 npx prisma init
 ```
 
-Copie `schema.prisma` para `prisma/schema.prisma`, defina `DATABASE_URL` no `.env` e rode:
+Copie `prisma/schema.prisma` deste repositório para o projeto novo, defina `DATABASE_URL` no `.env` e rode:
 
 ```bash
 npx prisma migrate dev --name init

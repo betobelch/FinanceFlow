@@ -63,6 +63,12 @@ const fmtBRL = (v) =>
     Number.isFinite(v) ? v : 0
   );
 
+// Compact labels for chart axes (e.g. 4500 -> "4,5k"), so long values are not clipped.
+const fmtAxis = (v) =>
+  Math.abs(v) >= 1000
+    ? `${(v / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}k`
+    : String(v);
+
 const fmtDateShort = (d) =>
   new Intl.DateTimeFormat("en-US", { day: "2-digit", month: "short" }).format(d);
 
@@ -270,7 +276,7 @@ const STYLES = `
 .ff-btn-danger { background: var(--expense-soft); color: var(--expense); }
 
 .ff-input, .ff-select {
-  width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+  width: 100%; box-sizing: border-box; background: var(--surface-2); border: 1px solid var(--border);
   border-radius: 10px; padding: 0.55rem 0.75rem; font-size: 0.875rem; color: var(--text);
   outline: none; transition: border-color .15s ease;
 }
@@ -479,7 +485,7 @@ function SidebarContent({ page, setPage, closeMobile }) {
             <span className="ff-text" style={{ fontSize: "0.78rem", fontWeight: 700 }}>About this project</span>
           </div>
           <p className="ff-muted" style={{ fontSize: "0.72rem", marginTop: 6, lineHeight: 1.5 }}>
-            A portfolio build showcasing React, TypeScript patterns, state management, data visualization and product-level UX decisions.
+            A portfolio build showcasing React patterns, state management, data visualization and product-level UX decisions.
           </p>
         </div>
       </div>
@@ -697,7 +703,7 @@ function DashboardPage({ transactions, budgets, goals, period, setPeriod, isLoad
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
               <XAxis dataKey="label" tick={{ fontSize: 11, fill: "var(--text-muted)" }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fontSize: 11, fill: "var(--text-muted)" }} axisLine={false} tickLine={false} width={46} />
+              <YAxis tick={{ fontSize: 11, fill: "var(--text-muted)" }} axisLine={false} tickLine={false} width={48} tickFormatter={fmtAxis} />
               <Tooltip
                 contentStyle={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, fontSize: 12 }}
                 formatter={(v) => fmtBRL(v)}
@@ -1370,7 +1376,7 @@ function AnalyticsPage({ transactions }) {
             <LineChart data={netWorthData} margin={{ left: -12, right: 8 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
               <XAxis dataKey="label" tick={{ fontSize: 11, fill: "var(--text-muted)" }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fontSize: 11, fill: "var(--text-muted)" }} axisLine={false} tickLine={false} width={54} />
+              <YAxis tick={{ fontSize: 11, fill: "var(--text-muted)" }} axisLine={false} tickLine={false} width={48} tickFormatter={fmtAxis} />
               <Tooltip contentStyle={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, fontSize: 12 }} formatter={(v) => fmtBRL(v)} />
               <Line type="monotone" dataKey="value" stroke="var(--accent)" strokeWidth={2.5} dot={{ r: 3, fill: "var(--accent)" }} name="Balance" />
             </LineChart>
@@ -1386,7 +1392,7 @@ function AnalyticsPage({ transactions }) {
             <BarChart data={monthlyComparison} margin={{ left: -18, right: 8 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
               <XAxis dataKey="label" tick={{ fontSize: 11, fill: "var(--text-muted)" }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fontSize: 11, fill: "var(--text-muted)" }} axisLine={false} tickLine={false} width={46} />
+              <YAxis tick={{ fontSize: 11, fill: "var(--text-muted)" }} axisLine={false} tickLine={false} width={48} tickFormatter={fmtAxis} />
               <Tooltip contentStyle={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, fontSize: 12 }} formatter={(v) => fmtBRL(v)} />
               <Legend wrapperStyle={{ fontSize: 12 }} />
               <Bar dataKey="income" fill="var(--income)" radius={[4, 4, 0, 0]} name="Income" />
